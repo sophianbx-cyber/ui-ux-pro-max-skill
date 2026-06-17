@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dar Marrakesch – Marokkanischer Kulturclub</title>
+<meta name="description" content="Dar Marrakesch ist der Treffpunkt für marokkanische Kultur: Tee-Zeremonien, Musik, Küche und Workshops. Jetzt Platz sichern." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary:#C2542D;
+    --color-on-primary:#FFFBF5;
+    --color-secondary:#1F6F6B;
+    --color-accent:#D9A21B;
+    --color-background:#FBF6EE;
+    --color-foreground:#3A2317;
+    --color-muted:#F1E4CF;
+    --color-border:#E3D0AC;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Nunito',sans-serif; background-color:var(--color-background); color:var(--color-foreground);}
+  .font-display{font-family:'Amiri', serif;}
+  .zellige-divider{
+    background-image: repeating-linear-gradient(45deg, var(--color-accent) 0 8px, transparent 8px 16px);
+    height:6px; opacity:.5;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  .arch{
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<a href="#anmelden" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg">Zum Hauptinhalt springen</a>
+
+<!-- Top decorative pattern strip -->
+<div class="zellige-divider w-full"></div>
+
+<!-- Navbar -->
+<header class="sticky top-0 z-40 bg-[var(--color-background)]/90 backdrop-blur border-b border-[var(--color-border)]">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Hauptnavigation">
+    <a href="#top" class="flex items-center gap-2 font-display text-xl font-bold text-[var(--color-primary)]">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c-2.5 3-4 6-4 9a4 4 0 0 0 8 0c0-3-1.5-6-4-9Z" fill="var(--color-accent)"/>
+        <circle cx="12" cy="17" r="3.2" fill="var(--color-secondary)"/>
+      </svg>
+      Dar Marrakesch
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+      <a href="#angebote" class="hover:text-[var(--color-primary)] transition-colors duration-200">Angebote</a>
+      <a href="#erlebnis" class="hover:text-[var(--color-primary)] transition-colors duration-200">Erlebnis</a>
+      <a href="#stimmen" class="hover:text-[var(--color-primary)] transition-colors duration-200">Stimmen</a>
+      <a href="#faq" class="hover:text-[var(--color-primary)] transition-colors duration-200">FAQ</a>
+    </div>
+    <a href="#anmelden" class="cursor-pointer inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-on-primary)] px-5 py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-[#a8451f] active:scale-95 transition-all duration-200">
+      Platz sichern
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,_rgba(217,162,27,0.18),_transparent_45%),radial-gradient(circle_at_80%_0%,_rgba(31,111,107,0.16),_transparent_45%)]"></div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 bg-[var(--color-muted)] text-[var(--color-secondary)] text-xs font-bold px-3 py-1.5 rounded-full mb-6 border border-[var(--color-border)]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 2 22h20L12 2Z" fill="var(--color-accent)"/></svg>
+          Seit 2014 in eurer Stadt
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-[var(--color-foreground)]">
+          Willkommen im <span class="text-[var(--color-primary)]">Dar Marrakesch</span> – deinem Stück Marokko
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-[var(--color-foreground)]/80 max-w-prose">
+          Tauche ein in warme Gastfreundschaft, duftenden Minztee, Live-Musik und marokkanische Küche.
+          Unser Kulturclub bringt Menschen zusammen, die Marokko lieben – egal ob du Wurzeln dort hast
+          oder die Kultur einfach entdecken möchtest.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#anmelden" class="cursor-pointer inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-on-primary)] px-7 py-3.5 rounded-full font-bold text-base shadow-md hover:bg-[#a8451f] active:scale-95 transition-all duration-200">
+            Jetzt Platz buchen
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#erlebnis" class="cursor-pointer inline-flex items-center gap-2 text-[var(--color-secondary)] font-bold px-5 py-3.5 rounded-full border-2 border-[var(--color-secondary)]/30 hover:bg-[var(--color-secondary)]/10 transition-colors duration-200">
+            Mehr erfahren
+          </a>
+        </div>
+        <div class="mt-10 flex items-center gap-6 text-sm text-[var(--color-foreground)]/70">
+          <div class="flex items-center gap-1.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><path d="M12 2 9.5 8.5 2.5 9l5.5 4.7L6.4 21 12 17.3 17.6 21l-1.6-7.3L21.5 9l-7-.5L12 2Z"/></svg>
+            <span><strong class="text-[var(--color-foreground)]">4.9/5</strong> · 320+ Mitglieder</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="arch overflow-hidden border-8 border-white shadow-xl aspect-[4/5] bg-[var(--color-muted)]">
+          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c6a3f5?q=80&w=900&auto=format&fit=crop"
+               alt="Marokkanische Teezeremonie mit Minztee und traditionellem Geschirr"
+               class="w-full h-full object-cover" loading="lazy" width="900" height="1125" />
+        </div>
+        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-lg p-4 flex items-center gap-3 border border-[var(--color-border)] max-w-[220px]">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="10" fill="var(--color-secondary)"/><path d="M8 12.5l2.5 2.5L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="text-sm font-semibold leading-snug">Nächster Termin: Samstag, 19 Uhr</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="zellige-divider w-full"></div>
+
+  <!-- Angebote -->
+  <section id="angebote" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--color-foreground)]">Was wir dir bieten</h2>
+        <p class="mt-4 text-[var(--color-foreground)]/75">Von Tee-Zeremonien bis Tanzabenden – jeder Termin ist eine kleine Reise nach Marokko.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-primary)]/10 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13a3 3 0 0 1 0 6h-1M4 9v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9M4 9l1.5-5h7L14 9" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Tee-Zeremonien</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Erlebe die Kunst des marokkanischen Minztees – mit Geschichten und Gesprächen bei Kerzenlicht.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-secondary)]/10 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="var(--color-secondary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Live-Musikabende</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Gnawa-Rhythmen, Oud-Klänge und Gesang – authentische Live-Musik direkt aus Marokko.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Zm4-1c1-2 3-2 4 0s3 2 4 0" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Kochworkshops</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Lerne, wie man Tajine, Couscous und Pastilla zubereitet – gemeinsam mit unserer Köchin Naima.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-primary)]/10 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4.97 0 9-2.69 9-7 0-3.5-3-6-5-6.5C16.5 5 14.5 3 12 3S7.5 5 8 7.5C6 8 3 10.5 3 14c0 4.31 4.03 7 9 7Z" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Tanz & Kalligrafie</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Workshops für arabische Kalligrafie und traditionellen Tanz – für Anfänger und Fortgeschrittene.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-secondary)]/10 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" stroke="var(--color-secondary)" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Arabisch-Stammtisch</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Entspanntes Sprachtraining für alle Niveaus – ganz ohne Druck, mit Tee und guten Gesprächen.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-[var(--color-border)] hover:shadow-lg transition-shadow duration-200">
+          <div class="w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 8v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Familientage</h3>
+          <p class="text-sm text-[var(--color-foreground)]/75 leading-relaxed">Bunte Nachmittage mit Henna-Malerei, Geschichten und Spielen für Groß und Klein.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Erlebnis / Story -->
+  <section id="erlebnis" class="py-20 md:py-28 bg-[var(--color-muted)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div class="order-2 md:order-1 grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?q=80&w=600&auto=format&fit=crop" alt="Bunte Gewürze auf dem Marrakesch-Souk" loading="lazy" width="600" height="800" class="rounded-2xl object-cover w-full h-full aspect-[3/4]" />
+        <img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?q=80&w=600&auto=format&fit=crop" alt="Marokkanische Lampen und Lichterstimmung" loading="lazy" width="600" height="800" class="rounded-2xl object-cover w-full h-full aspect-[3/4] mt-8" />
+      </div>
+      <div class="order-1 md:order-2">
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Mehr als ein Verein – eine Familie</h2>
+        <p class="text-[var(--color-foreground)]/80 leading-relaxed mb-4">
+          Dar Marrakesch bedeutet „Haus aus Marrakesch". Wir haben diesen Ort geschaffen, damit sich
+          jeder willkommen fühlt – egal ob du Marokko aus eigener Erfahrung kennst oder zum ersten
+          Mal eintauchst.
+        </p>
+        <p class="text-[var(--color-foreground)]/80 leading-relaxed mb-8">
+          Bei uns triffst du auf herzliche Menschen, gute Gerüche aus der Küche und Geschichten,
+          die von Generation zu Generation weitergegeben werden.
+        </p>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--color-secondary)"/><path d="M8 12.5l2.5 2.5L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="text-sm font-semibold">Über 320 aktive Mitglieder in unserer Community</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--color-secondary)"/><path d="M8 12.5l2.5 2.5L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="text-sm font-semibold">Wöchentliche Treffen & saisonale Festivals</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--color-secondary)"/><path d="M8 12.5l2.5 2.5L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="text-sm font-semibold">Barrierefreier Zugang & familienfreundlich</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="stimmen" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="font-display text-3xl md:text-4xl font-bold">Was unsere Mitglieder sagen</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <figure class="bg-white rounded-2xl p-7 border border-[var(--color-border)]">
+          <blockquote class="text-[var(--color-foreground)]/85 leading-relaxed mb-5">
+            „Ich fühle mich hier wie zu Hause – die Tee-Zeremonien sind jedes Mal ein Highlight der Woche."
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format&fit=crop" alt="Porträt von Yasmina B." loading="lazy" width="44" height="44" class="w-11 h-11 rounded-full object-cover" />
+            <div class="text-sm">
+              <p class="font-bold">Yasmina B.</p>
+              <p class="text-[var(--color-foreground)]/60">Mitglied seit 2021</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="bg-white rounded-2xl p-7 border border-[var(--color-border)]">
+          <blockquote class="text-[var(--color-foreground)]/85 leading-relaxed mb-5">
+            „Der Kochworkshop war fantastisch! Endlich verstehe ich, wie man eine richtige Tajine macht."
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop" alt="Porträt von Tobias R." loading="lazy" width="44" height="44" class="w-11 h-11 rounded-full object-cover" />
+            <div class="text-sm">
+              <p class="font-bold">Tobias R.</p>
+              <p class="text-[var(--color-foreground)]/60">Mitglied seit 2023</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="bg-white rounded-2xl p-7 border border-[var(--color-border)]">
+          <blockquote class="text-[var(--color-foreground)]/85 leading-relaxed mb-5">
+            „Eine unglaublich herzliche Gemeinschaft. Meine Kinder lieben die Familientage!"
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=80&auto=format&fit=crop" alt="Porträt von Karim A." loading="lazy" width="44" height="44" class="w-11 h-11 rounded-full object-cover" />
+            <div class="text-sm">
+              <p class="font-bold">Karim A.</p>
+              <p class="text-[var(--color-foreground)]/60">Mitglied seit 2019</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="zellige-divider w-full"></div>
+
+  <!-- Booking CTA -->
+  <section id="anmelden" class="py-20 md:py-28">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="bg-[var(--color-foreground)] rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_15%_20%,_var(--color-accent),_transparent_40%),radial-gradient(circle_at_85%_85%,_var(--color-secondary),_transparent_40%)]"></div>
+        <div class="relative">
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Sichere dir jetzt deinen Platz</h2>
+          <p class="text-white/80 mb-10 max-w-xl mx-auto">
+            Plätze sind begrenzt – reserviere dein Erlebnis bei Dar Marrakesch und entdecke marokkanische
+            Kultur hautnah.
+          </p>
+
+          <form class="grid sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto" novalidate>
+            <div class="sm:col-span-1">
+              <label for="name" class="block text-sm font-semibold text-white/90 mb-1.5">Vor- und Nachname</label>
+              <input id="name" name="name" type="text" autocomplete="name" required
+                class="w-full rounded-xl px-4 py-3 bg-white/95 text-[var(--color-foreground)] placeholder:text-[var(--color-foreground)]/40 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                placeholder="z. B. Sara El Idrissi" />
+            </div>
+            <div class="sm:col-span-1">
+              <label for="email" class="block text-sm font-semibold text-white/90 mb-1.5">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" required
+                class="w-full rounded-xl px-4 py-3 bg-white/95 text-[var(--color-foreground)] placeholder:text-[var(--color-foreground)]/40 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                placeholder="du@beispiel.de" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="event" class="block text-sm font-semibold text-white/90 mb-1.5">Veranstaltung auswählen</label>
+              <select id="event" name="event" required
+                class="w-full rounded-xl px-4 py-3 bg-white/95 text-[var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]">
+                <option value="">Bitte wählen…</option>
+                <option value="tee">Tee-Zeremonie – Samstag, 19 Uhr</option>
+                <option value="musik">Live-Musikabend – Freitag, 20 Uhr</option>
+                <option value="koch">Kochworkshop – Sonntag, 11 Uhr</option>
+                <option value="familie">Familientag – nächster Samstag, 14 Uhr</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit"
+                class="cursor-pointer w-full inline-flex items-center justify-center gap-2 bg-[var(--color-accent)] text-[var(--color-foreground)] px-7 py-4 rounded-xl font-bold text-base shadow-md hover:brightness-95 active:scale-95 transition-all duration-200">
+                Platz verbindlich buchen
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="text-white/60 text-xs mt-3 text-center">Kostenlose Stornierung bis 24 Stunden vorher.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 md:py-28 bg-[var(--color-muted)]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-12">Häufige Fragen</h2>
+      <div class="space-y-4">
+        <details class="group bg-white rounded-2xl border border-[var(--color-border)] p-5">
+          <summary class="cursor-pointer font-bold flex items-center justify-between gap-4">
+            Muss ich Mitglied sein, um teilzunehmen?
+            <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--color-foreground)]/75 leading-relaxed">Nein, alle Veranstaltungen stehen Gästen offen. Mitglieder erhalten lediglich vergünstigte Preise und Frühzugang.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-[var(--color-border)] p-5">
+          <summary class="cursor-pointer font-bold flex items-center justify-between gap-4">
+            Gibt es vegetarische oder vegane Optionen?
+            <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--color-foreground)]/75 leading-relaxed">Ja, bei allen kulinarischen Events bieten wir vegetarische und vegane Tajine-Varianten an. Bitte gib dies bei der Buchung an.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-[var(--color-border)] p-5">
+          <summary class="cursor-pointer font-bold flex items-center justify-between gap-4">
+            Ist der Club für Kinder geeignet?
+            <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--color-foreground)]/75 leading-relaxed">Auf jeden Fall! Unsere Familientage sind speziell für Kinder und Eltern gestaltet, inklusive Henna-Malerei und Spielen.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-[var(--color-border)] p-5">
+          <summary class="cursor-pointer font-bold flex items-center justify-between gap-4">
+            Wie kann ich meine Buchung stornieren?
+            <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--color-foreground)]/75 leading-relaxed">Schreibe uns einfach bis 24 Stunden vor dem Termin eine E-Mail oder Nachricht – Stornierungen sind kostenlos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-[var(--color-foreground)] text-white/70 py-12">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <p class="font-display text-lg font-bold text-white">Dar Marrakesch</p>
+    <nav class="flex gap-6 text-sm" aria-label="Footer-Navigation">
+      <a href="#angebote" class="hover:text-white transition-colors duration-200">Angebote</a>
+      <a href="#erlebnis" class="hover:text-white transition-colors duration-200">Erlebnis</a>
+      <a href="#faq" class="hover:text-white transition-colors duration-200">FAQ</a>
+    </nav>
+    <p class="text-xs">© 2026 Dar Marrakesch e.V. – Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+
+</body>
+</html>
