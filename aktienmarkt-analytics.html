@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KursPilot — Aktienmarkt Analytics, einfach erklärt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#334155',
+          secondary: '#475569',
+          accent: '#059669',
+          bg: '#F8FAFC',
+          fg: '#0F172A',
+          muted: '#F2F3F4',
+          border: '#E6E8EA',
+        },
+        fontFamily: {
+          heading: ['Calistoga', 'serif'],
+          body: ['Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body class="bg-bg text-fg font-body antialiased">
+
+<a href="#hauptinhalt" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-primary">Zum Hauptinhalt springen</a>
+
+<!-- Navbar -->
+<header class="sticky top-0 z-40 bg-bg/90 backdrop-blur border-b border-border">
+  <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <svg class="w-8 h-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 17l6-6 4 4 8-8"/>
+        <path d="M17 7h4v4"/>
+      </svg>
+      <span class="font-heading text-xl text-primary">KursPilot</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary">
+      <a href="#funktionen" class="hover:text-accent transition-colors duration-200 cursor-pointer">Funktionen</a>
+      <a href="#analyse" class="hover:text-accent transition-colors duration-200 cursor-pointer">Analyse</a>
+      <a href="#stimmen" class="hover:text-accent transition-colors duration-200 cursor-pointer">Erfahrungen</a>
+      <a href="#preise" class="hover:text-accent transition-colors duration-200 cursor-pointer">Preise</a>
+    </div>
+    <a href="#cta" class="cursor-pointer bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-emerald-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+      Jetzt starten
+    </a>
+  </nav>
+</header>
+
+<main id="hauptinhalt">
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 bg-emerald-50 text-accent text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/></svg>
+        Live-Daten vom deutschen Aktienmarkt
+      </span>
+      <h1 class="font-heading text-4xl sm:text-5xl leading-tight text-primary mb-6">
+        Verstehe den Markt.<br>Investiere mit Klarheit.
+      </h1>
+      <p class="text-lg text-secondary leading-relaxed mb-8 max-w-md">
+        KursPilot macht komplexe Aktiendaten verständlich. Übersichtliche Analysen, freundlich erklärt – damit du sichere Entscheidungen für dein Depot triffst.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#cta" class="cursor-pointer text-center bg-accent text-white font-semibold px-7 py-3.5 rounded-full hover:bg-emerald-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+          Kostenlos investieren starten
+        </a>
+        <a href="#analyse" class="cursor-pointer text-center bg-white text-primary font-semibold px-7 py-3.5 rounded-full border border-border hover:border-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+          Live-Demo ansehen
+        </a>
+      </div>
+      <div class="flex items-center gap-6 mt-8 text-sm text-secondary">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Keine Kreditkarte nötig
+        </div>
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          BaFin-reguliert
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-border p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-sm text-secondary">DAX 40 — Tagesübersicht</p>
+          <p class="font-heading text-2xl text-primary" id="dax-value">18.642,30 €</p>
+        </div>
+        <span class="inline-flex items-center gap-1 bg-emerald-50 text-accent text-sm font-semibold px-3 py-1.5 rounded-full">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7M12 5v14"/></svg>
+          +1,84 %
+        </span>
+      </div>
+      <div class="h-56" role="img" aria-label="Liniendiagramm: DAX-Kursverlauf der letzten 7 Tage, steigender Trend von 18.150 auf 18.642 Euro">
+        <canvas id="kursChart"></canvas>
+      </div>
+      <p class="text-xs text-secondary mt-4">Letzte Aktualisierung: vor 2 Minuten · Quelle: Echtzeit-Marktdaten</p>
+    </div>
+  </section>
+
+  <!-- Logos / proof strip -->
+  <section class="max-w-6xl mx-auto px-6 pb-16">
+    <p class="text-center text-sm text-secondary mb-6">Vertraut von über 120.000 Anlegerinnen und Anlegern in Deutschland</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+      <div class="bg-white border border-border rounded-2xl py-4">
+        <p class="font-heading text-2xl text-primary">120K+</p>
+        <p class="text-sm text-secondary">Aktive Nutzer</p>
+      </div>
+      <div class="bg-white border border-border rounded-2xl py-4">
+        <p class="font-heading text-2xl text-primary">4,8/5</p>
+        <p class="text-sm text-secondary">App-Bewertung</p>
+      </div>
+      <div class="bg-white border border-border rounded-2xl py-4">
+        <p class="font-heading text-2xl text-primary">500+</p>
+        <p class="text-sm text-secondary">Analysierte Werte</p>
+      </div>
+      <div class="bg-white border border-border rounded-2xl py-4">
+        <p class="font-heading text-2xl text-primary">24/7</p>
+        <p class="text-sm text-secondary">Markt-Updates</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="funktionen" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="font-heading text-3xl text-primary mb-4">Alles, was du für smarte Entscheidungen brauchst</h2>
+      <p class="text-secondary text-lg">Drei einfache Werkzeuge, die komplizierte Marktdaten in klare Erkenntnisse verwandeln.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-border p-7">
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg>
+        </div>
+        <h3 class="font-heading text-xl text-primary mb-2">Echtzeit-Charts</h3>
+        <p class="text-secondary leading-relaxed">Kursverläufe, Volumen und Trends auf einen Blick — verständlich aufbereitet, ganz ohne Fachjargon.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-border p-7">
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10M12 2v10l7 7"/></svg>
+        </div>
+        <h3 class="font-heading text-xl text-primary mb-2">Persönliche Insights</h3>
+        <p class="text-secondary leading-relaxed">Erhalte tägliche Zusammenfassungen zu deinem Depot — zugeschnitten auf deine Anlagestrategie.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-border p-7">
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+        </div>
+        <h3 class="font-heading text-xl text-primary mb-2">Risiko-Radar</h3>
+        <p class="text-secondary leading-relaxed">Frühwarnsystem für Volatilität, damit du nie von Marktschwankungen überrascht wirst.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analysis / detail section -->
+  <section id="analyse" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="bg-white rounded-3xl border border-border p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="font-heading text-3xl text-primary mb-4">Deine Watchlist, freundlich erklärt</h2>
+        <p class="text-secondary leading-relaxed mb-6">Statt nüchterner Tabellen bekommst du klare Einschätzungen in einfacher Sprache: Was ist passiert, warum, und was bedeutet das für dich?</p>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span class="text-secondary">Verständliche Erklärungen statt Fachbegriffe</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span class="text-secondary">Vergleich mit DAX, MDAX und Branchenwerten</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span class="text-secondary">Benachrichtigungen bei wichtigen Kursbewegungen</span>
+          </li>
+        </ul>
+      </div>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between bg-muted rounded-2xl p-4">
+          <div>
+            <p class="font-semibold text-primary">SAP SE</p>
+            <p class="text-sm text-secondary">Software · DE0007164600</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-fg">214,80 €</p>
+            <p class="text-sm text-accent">+2,1 %</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-muted rounded-2xl p-4">
+          <div>
+            <p class="font-semibold text-primary">Siemens AG</p>
+            <p class="text-sm text-secondary">Industrie · DE0007236101</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-fg">186,40 €</p>
+            <p class="text-sm text-accent">+0,9 %</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-muted rounded-2xl p-4">
+          <div>
+            <p class="font-semibold text-primary">Allianz SE</p>
+            <p class="text-sm text-secondary">Finanzen · DE0008404005</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-fg">298,10 €</p>
+            <p class="text-sm text-red-600">−0,4 %</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="stimmen" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="font-heading text-3xl text-primary text-center mb-12">Das sagen unsere Anlegerinnen und Anleger</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <blockquote class="bg-white rounded-2xl border border-border p-6">
+        <p class="text-secondary leading-relaxed mb-4">„Endlich verstehe ich, warum sich meine Aktien bewegen. KursPilot erklärt es so, dass es wirklich Sinn ergibt."</p>
+        <p class="font-semibold text-primary text-sm">Mareike T.</p>
+        <p class="text-xs text-secondary">Privatanlegerin seit 2023</p>
+      </blockquote>
+      <blockquote class="bg-white rounded-2xl border border-border p-6">
+        <p class="text-secondary leading-relaxed mb-4">„Die Echtzeit-Analysen haben mir geholfen, meine erste Investition mit ruhigem Gewissen zu starten."</p>
+        <p class="font-semibold text-primary text-sm">Jonas R.</p>
+        <p class="text-xs text-secondary">Einsteiger im Aktienmarkt</p>
+      </blockquote>
+      <blockquote class="bg-white rounded-2xl border border-border p-6">
+        <p class="text-secondary leading-relaxed mb-4">„Übersichtlich, freundlich, und ich fühle mich nie überfordert. Genau das, was ich gesucht habe."</p>
+        <p class="font-semibold text-primary text-sm">Sabine K.</p>
+        <p class="text-xs text-secondary">Nutzt KursPilot täglich</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="cta" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="bg-primary rounded-3xl px-8 py-14 text-center">
+      <h2 class="font-heading text-3xl sm:text-4xl text-white mb-4">Bereit, dein Geld arbeiten zu lassen?</h2>
+      <p class="text-slate-200 text-lg mb-8 max-w-xl mx-auto">Starte heute kostenlos und erhalte sofort Zugriff auf Echtzeit-Analysen für den gesamten deutschen Aktienmarkt.</p>
+      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4">
+        <label for="email" class="sr-only">E-Mail-Adresse</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="deine@email.de"
+          class="flex-1 rounded-full px-5 py-3.5 text-fg bg-white placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent">
+        <button type="submit" class="cursor-pointer bg-accent text-white font-semibold px-7 py-3.5 rounded-full hover:bg-emerald-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-primary focus:ring-accent">
+          Jetzt investieren
+        </button>
+      </form>
+      <p class="text-xs text-slate-300">Kostenlos starten · Jederzeit kündbar · Kapitalanlagen sind mit Risiken verbunden</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-border">
+  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <svg class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>
+      <span class="font-heading text-primary">KursPilot</span>
+    </div>
+    <p class="text-sm text-secondary text-center">© 2026 KursPilot GmbH. Kapitalanlagen sind mit Risiken verbunden, einschließlich Kapitalverlust.</p>
+    <div class="flex gap-5 text-sm text-secondary">
+      <a href="#" class="cursor-pointer hover:text-accent transition-colors duration-200">Impressum</a>
+      <a href="#" class="cursor-pointer hover:text-accent transition-colors duration-200">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctx = document.getElementById('kursChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      datasets: [{
+        label: 'DAX 40',
+        data: [18150, 18230, 18190, 18410, 18520, 18580, 18642],
+        borderColor: '#059669',
+        backgroundColor: 'rgba(5, 150, 105, 0.12)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        borderWidth: 2.5,
+      }]
+    },
+    options: {
+      animation: prefersReducedMotion ? false : { duration: 600, easing: 'easeOutQuad' },
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (item) => `${item.formattedValue} €`
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#475569', font: { family: 'Inter' } } },
+        y: {
+          grid: { color: '#E6E8EA' },
+          ticks: {
+            color: '#475569',
+            font: { family: 'Inter' },
+            callback: (val) => val.toLocaleString('de-DE') + ' €'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
