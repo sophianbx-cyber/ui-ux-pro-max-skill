@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NUMA MATCHA – Balance Your Mind | Premium Matcha-Café Bremen</title>
+<meta name="description" content="NUMA MATCHA in Bremen – Premium Matcha direkt aus Japan. Ein ruhiger Ort für achtsamen Genuss. Balance Your Mind." />
+
+<!-- Open Graph / Social preview (Zielgruppe kommt über Instagram & TikTok) -->
+<meta property="og:title" content="NUMA MATCHA – Balance Your Mind" />
+<meta property="og:description" content="Premium Matcha-Café in Bremen. Matcha direkt aus Japan." />
+<meta property="og:type" content="website" />
+<!-- HIER: og:image mit echtem Foto ersetzen, z.B. assets/numa-hero.jpg -->
+<meta property="og:image" content="assets/numa-hero.jpg" />
+
+<!-- Fonts: Jost = elegante geometrische Sans (NUMA-Logo-Charakter mit geschwungenem U),
+     Inter = sauberer Fließtext, Noto Serif JP = japanisches Zeichen 抹茶 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Tailwind Theme – semantische Farbtokens am echten Café-Interior orientiert
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream:       '#F6F2E9', // Off-White / Creme (heller Hintergrund)
+          sand:        '#EDE6D8', // warmer Sand
+          greige:      '#DED6C6', // Greige (Microzement-Wände)
+          taupe:       '#5F5B4E', // dunkles Taupe (dunkle Sektionen)
+          espresso:    '#2C2924', // Anthrazit/Espresso (Typografie)
+          stone:       '#5C574C', // gedämpfter Fließtext / sekundär
+          matcha:      '#5B6B3E', // tiefes, gedämpftes Matcha-Grün (Akzent)
+          'matcha-dk': '#46512F', // dunkleres Matcha (Hover)
+        },
+        fontFamily: {
+          display: ['Jost', 'sans-serif'],
+          body:    ['Inter', 'sans-serif'],
+          jp:      ['"Noto Serif JP"', 'serif'],
+        },
+        letterSpacing: {
+          brand: '0.35em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #F6F2E9; color: #2C2924; }
+
+  /* Feiner NUMA-Logo-Look: gesperrte, leichte Buchstaben */
+  .brandmark { font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: 0.35em; }
+
+  /* Scroll-Reveal: dezenter Fade + Slide-In */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Sanfter Scroll-Hinweis im Hero */
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  .scroll-hint { animation: floaty 2.4s ease-in-out infinite; }
+
+  /* Menü-Preis „Leader“ (dezente Linie zwischen Name und Preis) */
+  .menu-row { display: flex; align-items: baseline; gap: .75rem; }
+  .menu-row .leader { flex: 1; border-bottom: 1px dotted rgba(92,87,76,.35); transform: translateY(-4px); }
+
+  /* Bild-/Video-Platzhalter – wirkt intentional, bis echte Assets eingesetzt werden */
+  .asset-slot {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(91,107,62,.10), transparent 60%),
+      linear-gradient(135deg, #E4DCCC, #D3CAB7);
+    position: relative;
+  }
+  .asset-slot::after {
+    content: '抹茶';
+    font-family: 'Noto Serif JP', serif;
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: rgba(70,81,47,.25);
+  }
+
+  /* Reduced Motion: alle Bewegungen still legen */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+
+<body class="font-body antialiased">
+
+<!-- Skip-Link (Barrierefreiheit) -->
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-espresso focus:text-cream focus:px-4 focus:py-2 focus:rounded-full">Zum Inhalt springen</a>
+
+<!-- ══════════════════ HEADER / NAV ══════════════════ -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between" aria-label="Hauptnavigation">
+    <a href="#hero" class="flex items-center gap-2.5">
+      <span class="brandmark text-xl text-espresso">NUMA</span>
+      <span class="font-jp text-lg text-matcha leading-none translate-y-[1px]">抹茶</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-9 text-sm font-medium text-espresso/80">
+      <a href="#philosophie" class="hover:text-matcha transition-colors duration-200">Philosophie</a>
+      <a href="#grades" class="hover:text-matcha transition-colors duration-200">Matcha Grades</a>
+      <a href="#menu" class="hover:text-matcha transition-colors duration-200">Karte</a>
+      <a href="#galerie" class="hover:text-matcha transition-colors duration-200">Galerie</a>
+      <a href="#standort" class="hover:text-matcha transition-colors duration-200">Standort</a>
+    </div>
+
+    <a href="#standort" class="hidden sm:inline-flex items-center gap-2 bg-matcha text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-matcha-dk transition-colors duration-200">
+      Besuch uns
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button id="menu-toggle" class="md:hidden p-2 -mr-2 text-espresso" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Panel -->
+  <div id="mobile-menu" class="md:hidden hidden bg-cream/98 backdrop-blur border-t border-greige">
+    <div class="px-6 py-5 flex flex-col gap-4 text-espresso font-medium">
+      <a href="#philosophie" class="mobile-link py-1">Philosophie</a>
+      <a href="#grades" class="mobile-link py-1">Matcha Grades</a>
+      <a href="#menu" class="mobile-link py-1">Karte</a>
+      <a href="#galerie" class="mobile-link py-1">Galerie</a>
+      <a href="#standort" class="mobile-link py-1">Standort & Öffnungszeiten</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════════════ 1. HERO ══════════════════ -->
+  <section id="hero" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-greige">
+    <!-- HIER: Hero-Loop-Video einsetzen → DJI_20260605_182056_678_video.mov (empfohlen als .mp4/.webm konvertieren).
+         poster = Standbild-Fallback (assets/hero-poster.jpg). Video ist muted/autoplay/loop/playsinline. -->
+    <video
+      class="absolute inset-0 w-full h-full object-cover"
+      autoplay muted loop playsinline
+      poster="assets/hero-poster.jpg"
+      aria-hidden="true">
+      <source src="assets/DJI_20260605_182056_678_video.mp4" type="video/mp4" />
+      <source src="assets/DJI_20260605_182056_678_video.mov" type="video/quicktime" />
+    </video>
+    <!-- Fallback-Platzhalter falls Video/Poster (noch) fehlt -->
+    <div class="asset-slot absolute inset-0 -z-0"></div>
+
+    <!-- Abdunkelnder Verlauf für Textlesbarkeit über Video -->
+    <div class="absolute inset-0 bg-gradient-to-b from-espresso/25 via-espresso/10 to-espresso/45"></div>
+
+    <div class="relative text-center px-6">
+      <p class="text-cream/85 font-jp text-2xl sm:text-3xl mb-4">抹茶</p>
+      <h1 class="brandmark text-cream text-6xl sm:text-8xl md:text-9xl mb-5">NUMA</h1>
+      <p class="text-cream text-lg sm:text-xl font-light tracking-[0.2em] uppercase">Balance Your Mind</p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="inline-flex items-center gap-2 bg-cream text-espresso px-7 py-3.5 rounded-full font-medium hover:bg-white transition-colors duration-200">
+          Zur Karte
+        </a>
+        <a href="#standort" class="inline-flex items-center gap-2 border border-cream/70 text-cream px-7 py-3.5 rounded-full font-medium hover:bg-cream/10 transition-colors duration-200">
+          Besuch uns
+        </a>
+      </div>
+
+      <!-- Social Proof: Google-Bewertung, dezent -->
+      <div class="mt-8 inline-flex items-center gap-2 text-cream/85 text-sm">
+        <span class="text-amber-300" aria-hidden="true">★★★★☆</span>
+        <span>4,4 · 138 Google-Rezensionen</span>
+      </div>
+    </div>
+
+    <!-- Scroll-Hinweis -->
+    <a href="#philosophie" class="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 text-cream/80" aria-label="Weiter scrollen">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ══════════════════ 2. PHILOSOPHIE ══════════════════ -->
+  <section id="philosophie" class="py-24 md:py-36 bg-cream">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14 md:gap-20 items-center">
+      <div class="reveal">
+        <p class="text-matcha text-sm font-medium tracking-[0.25em] uppercase mb-5">Unsere Philosophie</p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl leading-tight text-espresso mb-8">
+          Your health deserves<br class="hidden sm:block" /> more than hype.
+        </h2>
+        <div class="space-y-5 text-stone leading-relaxed max-w-prose">
+          <p>
+            Bei NUMA glauben wir an echte Qualität statt lautem Trend. Unser Matcha wird direkt
+            aus Japan importiert – sorgfältig ausgewählt, schonend verarbeitet und mit Respekt
+            vor einer jahrhundertealten Tradition zubereitet.
+          </p>
+          <p>
+            Ein Moment bei uns ist mehr als ein Getränk. Es ist eine kleine Auszeit – ein bewusster
+            Atemzug im Alltag. <span class="text-espresso font-medium">Your Mind Is Your Only Limit.</span>
+          </p>
+        </div>
+        <blockquote class="mt-10 pl-5 border-l-2 border-matcha font-display font-light text-xl text-espresso italic">
+          „Balance Your Mind."
+        </blockquote>
+      </div>
+
+      <!-- HIER: Interior-Foto einsetzen → Wandschriftzug „YOUR MIND IS YOUR ONLY LIMIT" / Bouclé-Sessel.
+           Ersetze das <div class="asset-slot"> ggf. durch: <img src="assets/interior-wandschriftzug.jpg" ...> -->
+      <div class="reveal">
+        <div class="asset-slot aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-sm">
+          <!-- <img src="assets/interior-wandschriftzug.jpg" alt="NUMA Café Interior mit Wandschriftzug Your Mind Is Your Only Limit" loading="lazy" class="w-full h-full object-cover"> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 3. CHOOSE YOUR MATCHA POWDER ══════════════════ -->
+  <section id="grades" class="py-24 md:py-36 bg-taupe">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-cream/70 text-sm font-medium tracking-[0.25em] uppercase mb-5">Choose Your Matcha Powder</p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl text-cream mb-5">Drei Qualitätsstufen</h2>
+        <p class="text-cream/75 leading-relaxed">
+          Von samtig-mild bis zur seltensten Ernte – wähle die Tiefe, die zu deinem Moment passt.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Ceremonial Grade -->
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+          <!-- HIER: Matcha-Pulver-Foto → assets/matcha-ceremonial.jpg -->
+          <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
+            <!-- <img src="assets/matcha-ceremonial.jpg" alt="Ceremonial Grade Matcha-Pulver" loading="lazy" class="w-full h-full object-cover"> -->
+          </div>
+          <div class="flex items-baseline justify-between mb-3">
+            <h3 class="font-display text-xl text-espresso">Ceremonial Grade</h3>
+            <span class="text-matcha text-sm font-medium">Basis</span>
+          </div>
+          <p class="text-stone leading-relaxed flex-1">
+            Samtig, mild und ausgewogen – unser täglicher Premium-Matcha für puren, klaren Genuss.
+          </p>
+          <p class="mt-6 text-sm text-stone/70">Upgrade ab <span class="font-medium text-espresso">+0 €</span></p>
+        </article>
+
+        <!-- Super Ceremonial Grade (hervorgehoben) -->
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col ring-2 ring-matcha hover:-translate-y-1.5 transition-transform duration-300 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-matcha text-cream text-xs font-medium tracking-wide px-4 py-1 rounded-full">Beliebt</span>
+          <!-- HIER: Matcha-Pulver-Foto → assets/matcha-super-ceremonial.jpg -->
+          <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
+            <!-- <img src="assets/matcha-super-ceremonial.jpg" alt="Super Ceremonial Grade Matcha-Pulver" loading="lazy" class="w-full h-full object-cover"> -->
+          </div>
+          <div class="flex items-baseline justify-between mb-3">
+            <h3 class="font-display text-xl text-espresso">Super Ceremonial</h3>
+            <span class="text-matcha text-sm font-medium">Kenner</span>
+          </div>
+          <p class="text-stone leading-relaxed flex-1">
+            Feiner, intensiver, mit tieferen Umami-Noten – für alle, die von ihrem Matcha
+            etwas mehr erwarten.
+          </p>
+          <p class="mt-6 text-sm text-stone/70">Upgrade <span class="font-medium text-espresso">+2,50 €</span></p>
+        </article>
+
+        <!-- Contest Grade -->
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+          <!-- HIER: Matcha-Pulver-Foto → assets/matcha-contest.jpg -->
+          <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
+            <!-- <img src="assets/matcha-contest.jpg" alt="Contest Grade Matcha-Pulver" loading="lazy" class="w-full h-full object-cover"> -->
+          </div>
+          <div class="flex items-baseline justify-between mb-3">
+            <h3 class="font-display text-xl text-espresso">Contest Grade</h3>
+            <span class="text-matcha text-sm font-medium">Höchste Stufe</span>
+          </div>
+          <p class="text-stone leading-relaxed flex-1">
+            Unsere höchste Stufe: die seltenste Ernte in wettbewerbsfähiger Qualität –
+            für echte Matcha-Liebhaber.
+          </p>
+          <p class="mt-6 text-sm text-stone/70">Upgrade <span class="font-medium text-espresso">+3,00 €</span></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 4. MENU / KARTE ══════════════════ -->
+  <section id="menu" class="py-24 md:py-36 bg-cream">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-matcha text-sm font-medium tracking-[0.25em] uppercase mb-5">Unsere Karte</p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl text-espresso">Menu</h2>
+        <p class="mt-4 text-stone">Zum Verweilen gemacht – bei uns vor Ort.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-16 gap-y-14">
+
+        <!-- Classic -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Classic</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Classic Matcha Latte</span><span class="leader"></span><span class="text-stone">7,50 €</span></div>
+          </div>
+        </div>
+
+        <!-- Tropical -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Tropical</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Strawberry Matcha</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+            <div class="menu-row"><span>Blueberry Matcha</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+            <div class="menu-row"><span>Mango Matcha</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+            <div class="menu-row"><span>Coconut Cloud</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Sweet -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Sweet</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Vanilla Bliss</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+            <div class="menu-row"><span>Toffee Cheesecake Matcha</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+            <div class="menu-row"><span>Banana Pudding Matcha</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+            <div class="menu-row"><span>Lotus Matcha</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Inner Glow -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Inner Glow</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Heaven on Earth</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+            <div class="menu-row"><span>Beauty Boost</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Hot Matcha -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Hot Matcha</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Classic Matcha Latte</span><span class="leader"></span><span class="text-stone">7,50 €</span></div>
+            <div class="menu-row"><span>White Chocolate Matcha</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+            <div class="menu-row"><span>Lotus Cinnamon Matcha</span><span class="leader"></span><span class="text-stone">7,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Summer Specials -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">
+            Summer Specials
+            <span class="ml-2 align-middle text-[10px] tracking-normal bg-matcha/10 text-matcha px-2 py-0.5 rounded-full">saisonal</span>
+          </h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>White Peachy</span><span class="leader"></span><span class="text-stone">6,90 € / 8,90 €</span></div>
+            <div class="menu-row"><span>Yuzu Fizz</span><span class="leader"></span><span class="text-stone">6,90 € / 8,90 €</span></div>
+            <div class="menu-row"><span>Passion Coco</span><span class="leader"></span><span class="text-stone">8,90 €</span></div>
+            <div class="menu-row"><span>Vanilla Bliss Latte</span><span class="leader"></span><span class="text-stone">6,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Coffee -->
+        <div class="reveal">
+          <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Coffee</h3>
+          <div class="space-y-3.5 text-espresso">
+            <div class="menu-row"><span>Espresso</span><span class="leader"></span><span class="text-stone">3,50 €</span></div>
+            <div class="menu-row"><span>Espresso Doppio</span><span class="leader"></span><span class="text-stone">4,00 €</span></div>
+            <div class="menu-row"><span>Americano</span><span class="leader"></span><span class="text-stone">3,90 €</span></div>
+            <div class="menu-row"><span>Cappuccino</span><span class="leader"></span><span class="text-stone">4,20 €</span></div>
+            <div class="menu-row"><span>Flat White</span><span class="leader"></span><span class="text-stone">4,90 €</span></div>
+            <div class="menu-row"><span>Caffè Latte</span><span class="leader"></span><span class="text-stone">4,90 €</span></div>
+            <div class="menu-row"><span>Dark Chocolate</span><span class="leader"></span><span class="text-stone">4,90 €</span></div>
+          </div>
+        </div>
+
+        <!-- Add Ons + Milk + Traditional Tea -->
+        <div class="reveal space-y-10">
+          <div>
+            <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-5">Add Ons</h3>
+            <div class="space-y-3.5 text-espresso">
+              <div class="menu-row"><span>Syrup</span><span class="leader"></span><span class="text-stone">0,50 €</span></div>
+              <div class="menu-row"><span>NUMA Cream</span><span class="leader"></span><span class="text-stone">1,00 €</span></div>
+              <div class="menu-row"><span>Matcha Sauce</span><span class="leader"></span><span class="text-stone">1,00 €</span></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-4">Milk</h3>
+            <p class="text-stone leading-relaxed">3,5% Milch · Oatly · Almond · Coconut · Vanilla</p>
+          </div>
+          <div>
+            <h3 class="font-display text-lg tracking-widest uppercase text-matcha mb-4">Traditional Japanese Tea</h3>
+            <span class="inline-block bg-espresso text-cream text-xs tracking-wide px-3 py-1.5 rounded-full">Coming Soon</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Allergen-Hinweis (Pflicht / kleingedruckt) -->
+      <p class="mt-16 text-xs text-stone/70 italic max-w-3xl leading-relaxed reveal">
+        Alle angebotenen Milchsorten und Milchalternativen können Spuren von Nüssen, Soja und
+        anderen Schalenfrüchten enthalten. Informationen zu Allergenen und Zusatzstoffen gerne
+        auf Nachfrage.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 5. GALERIE ══════════════════ -->
+  <section id="galerie" class="py-24 md:py-36 bg-sand">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-matcha text-sm font-medium tracking-[0.25em] uppercase mb-5">Momente</p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl text-espresso">Galerie</h2>
+      </div>
+
+      <!-- Instagram-artiges Raster. HIER: je Slot ein echtes Foto/Video einsetzen (siehe Kommentare).
+           Slots sind bewusst unterschiedlich hoch für ein lebendiges, editoriales Raster. -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Slot 1: Iced Matcha am NUMA-Schriftzug -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal">
+          <!-- <img src="assets/iced-matcha-schriftzug.jpg" alt="Iced Matcha vor dem NUMA Schriftzug" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 2: Erdbeer-Matcha vor „Your Mind Is Your Only Limit" -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal md:mt-8">
+          <!-- <img src="assets/strawberry-matcha-wall.jpg" alt="Strawberry Matcha vor Wandschriftzug Your Mind Is Your Only Limit" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 3: Interior mit Bouclé-Sesseln -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/interior-boucle.jpg" alt="NUMA Interior mit Bouclé-Sesseln und Pflanzen" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 4: IMG_7717.mov als kurzes Loop-Video (optional) -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:mt-8">
+          <!-- <video src="assets/IMG_7717.mp4" autoplay muted loop playsinline class="w-full h-full object-cover"></video> -->
+        </div>
+        <!-- Slot 5: A-Board „Create Your Own Matcha Ice Cream" -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/aboard-icecream.jpg" alt="A-Board Create Your Own Matcha Ice Cream" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 6: Summer-Specials-Grafik -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:-mt-8">
+          <!-- <img src="assets/summer-specials.jpg" alt="NUMA Summer Specials Übersicht" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 7: Getränke-Nahaufnahme -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/drink-closeup.jpg" alt="Nahaufnahme eines NUMA Matcha Getränks" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+        <!-- Slot 8: Café-Ambiente -->
+        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/ambiente.jpg" alt="NUMA Café Ambiente" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 6. FOLGE UNS / COMMUNITY ══════════════════ -->
+  <section id="community" class="py-24 md:py-32 bg-matcha">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+      <p class="font-jp text-cream/70 text-2xl mb-4 reveal">抹茶</p>
+      <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl text-cream mb-5 reveal">Werde Teil der NUMA Community</h2>
+      <p class="text-cream/80 leading-relaxed mb-10 reveal">
+        Neue Kreationen, Momente aus dem Café und Matcha-Wissen – folge uns und bleib in Balance.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+        <!-- Echte Social-Links -->
+        <a href="https://instagram.com/numa.matcha" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2.5 bg-cream text-espresso px-7 py-3.5 rounded-full font-medium hover:bg-white transition-colors duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          @numa.matcha
+        </a>
+        <a href="https://tiktok.com/@numamatcha" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2.5 border border-cream/70 text-cream px-7 py-3.5 rounded-full font-medium hover:bg-cream/10 transition-colors duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.1 1.6 3.7 3.5 4v2.4c-1.3 0-2.5-.4-3.5-1v6.1a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.5a3 3 0 1 0 2.1 2.9V3h2.5Z"/></svg>
+          @numamatcha
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 7. STANDORT & ÖFFNUNGSZEITEN ══════════════════ -->
+  <section id="standort" class="py-24 md:py-36 bg-cream">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14 items-center">
+
+      <div class="reveal">
+        <p class="text-matcha text-sm font-medium tracking-[0.25em] uppercase mb-5">Besuch uns</p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl text-espresso mb-8">Standort & Öffnungszeiten</h2>
+
+        <div class="space-y-7 text-espresso">
+          <div class="flex items-start gap-4">
+            <svg class="shrink-0 mt-0.5 text-matcha" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            <div>
+              <p class="font-medium">Adresse</p>
+              <p class="text-stone">Herdentorsteinweg 49–50<br />28195 Bremen</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <svg class="shrink-0 mt-0.5 text-matcha" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div>
+              <p class="font-medium">Öffnungszeiten</p>
+              <ul class="text-stone space-y-1 mt-1">
+                <li class="flex justify-between gap-8"><span>Montag – Freitag</span><span>10:00 – 19:00</span></li>
+                <li class="flex justify-between gap-8"><span>Samstag</span><span>10:00 – 20:00</span></li>
+                <li class="flex justify-between gap-8"><span>Sonntag</span><span>geschlossen</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Herdentorsteinweg+49-50+28195+Bremen"
+           target="_blank" rel="noopener"
+           class="mt-9 inline-flex items-center gap-2 bg-matcha text-cream px-7 py-3.5 rounded-full font-medium hover:bg-matcha-dk transition-colors duration-200">
+          Route planen
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- HIER: Google-Maps-Embed einsetzen.
+           Ersetze das Platzhalter-<div> durch einen <iframe src="https://www.google.com/maps/embed?..." ...>
+           für die Adresse Herdentorsteinweg 49–50, 28195 Bremen. -->
+      <div class="reveal">
+        <div class="asset-slot aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-sm">
+          <!-- <iframe title="NUMA MATCHA auf Google Maps" src="…" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ 8. FOOTER ══════════════════ -->
+<footer class="bg-espresso text-cream/70">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="brandmark text-2xl text-cream">NUMA</span>
+          <span class="font-jp text-lg text-cream/60">抹茶</span>
+        </div>
+        <p class="text-sm max-w-xs leading-relaxed">Balance Your Mind. Premium Matcha direkt aus Japan – mitten in Bremen.</p>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm">
+        <p class="text-cream font-medium mb-1">Kontakt</p>
+        <p>Herdentorsteinweg 49–50<br />28195 Bremen</p>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm">
+        <p class="text-cream font-medium mb-1">Folge uns</p>
+        <a href="https://instagram.com/numa.matcha" target="_blank" rel="noopener" class="hover:text-cream transition-colors">Instagram · @numa.matcha</a>
+        <a href="https://tiktok.com/@numamatcha" target="_blank" rel="noopener" class="hover:text-cream transition-colors">TikTok · @numamatcha</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm">
+        <p class="text-cream font-medium mb-1">Rechtliches</p>
+        <!-- Pflicht für DE-Websites – Platzhalterseiten liegen bei (impressum.html / datenschutz.html) -->
+        <a href="impressum.html" class="hover:text-cream transition-colors">Impressum</a>
+        <a href="datenschutz.html" class="hover:text-cream transition-colors">Datenschutz</a>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-8 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+      <p>© 2026 NUMA MATCHA. Alle Rechte vorbehalten.</p>
+      <p>Your Mind Is Your Only Limit.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Header: Hintergrund einblenden nach Scroll ───
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (window.scrollY > 24) {
+      header.classList.add('bg-cream/95', 'backdrop-blur', 'shadow-sm');
+    } else {
+      header.classList.remove('bg-cream/95', 'backdrop-blur', 'shadow-sm');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ─── Mobile Menu Toggle ───
+  const toggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+  // Menü nach Klick auf einen Link schließen
+  document.querySelectorAll('.mobile-link').forEach(link =>
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // ─── Scroll-Reveal (respektiert prefers-reduced-motion) ───
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    // Reduced Motion / kein Support: alles sofort sichtbar
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
