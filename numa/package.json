@@ -1,0 +1,22 @@
+{
+  "name": "numa",
+  "version": "1.0.0",
+  "description": "NUMA MATCHA one-page brand website (local build)",
+  "main": "index.js",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src.css -o assets/app.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src.css -o assets/app.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jost": "^5.2.8",
+    "@studio-freight/lenis": "^1.0.42",
+    "gsap": "^3.12.5"
+  }
+}

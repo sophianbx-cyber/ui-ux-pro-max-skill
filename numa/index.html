@@ -13,39 +13,17 @@
 <!-- HIER: og:image mit echtem Foto ersetzen, z.B. assets/numa-hero.jpg -->
 <meta property="og:image" content="assets/numa-hero.jpg" />
 
-<!-- Fonts: Jost = elegante geometrische Sans (NUMA-Logo-Charakter mit geschwungenem U),
-     Inter = sauberer Fließtext, Noto Serif JP = japanisches Zeichen 抹茶 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<!-- Lokaler, self-hosted Build: Tailwind-CSS + Schriften (Jost, Inter) sind in assets/app.css
+     gebündelt – kein CDN, funktioniert offline & DSGVO-freundlich.
+     Neu bauen nach HTML-Änderungen:  npm run build  (siehe README) -->
+<link rel="stylesheet" href="assets/app.css" />
 
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Motion-Gate: Reveals/Hero werden NUR versteckt, wenn Bewegung erlaubt ist.
+     So sehen reduced-motion- & No-JS-Nutzer sofort alle Inhalte (kein Flash). -->
 <script>
-  // Tailwind Theme – semantische Farbtokens am echten Café-Interior orientiert
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          cream:       '#F6F2E9', // Off-White / Creme (heller Hintergrund)
-          sand:        '#EDE6D8', // warmer Sand
-          greige:      '#DED6C6', // Greige (Microzement-Wände)
-          taupe:       '#5F5B4E', // dunkles Taupe (dunkle Sektionen)
-          espresso:    '#2C2924', // Anthrazit/Espresso (Typografie)
-          stone:       '#5C574C', // gedämpfter Fließtext / sekundär
-          matcha:      '#5B6B3E', // tiefes, gedämpftes Matcha-Grün (Akzent)
-          'matcha-dk': '#46512F', // dunkleres Matcha (Hover)
-        },
-        fontFamily: {
-          display: ['Jost', 'sans-serif'],
-          body:    ['Inter', 'sans-serif'],
-          jp:      ['"Noto Serif JP"', 'serif'],
-        },
-        letterSpacing: {
-          brand: '0.35em',
-        },
-      },
-    },
-  };
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('has-motion');
+  }
 </script>
 
 <style>
@@ -55,13 +33,23 @@
   /* Feiner NUMA-Logo-Look: gesperrte, leichte Buchstaben */
   .brandmark { font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: 0.35em; }
 
-  /* Scroll-Reveal: dezenter Fade + Slide-In */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  /* Scroll-Reveal: Startzustand nur wenn Motion aktiv ist (GSAP übernimmt die Animation).
+     Ohne .has-motion (reduced-motion / kein JS) bleibt alles sichtbar. */
+  .has-motion .reveal { opacity: 0; }
+  /* Bei aktiver Motion kein natives Smooth-Scroll (Lenis übernimmt das) */
+  .has-motion { scroll-behavior: auto; }
 
-  /* Sanfter Scroll-Hinweis im Hero */
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-  .scroll-hint { animation: floaty 2.4s ease-in-out infinite; }
+  /* Hover-Lift für Karten – langsam & weich (0.4s, edles Easing) */
+  .card-lift { transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s cubic-bezier(.16,1,.3,1); }
+  .card-lift:hover { transform: translateY(-6px); box-shadow: 0 26px 55px -22px rgba(44,41,36,.30); }
+
+  /* Galerie-Bilder: sehr leichter, langsamer Zoom im overflow-hidden-Container */
+  .zoom-media { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+  .group:hover .zoom-media { transform: scale(1.04); }
+
+  /* Sanfter, langsam pulsierender Scroll-Hinweis im Hero */
+  @keyframes floaty { 0%,100% { transform: translateY(0); opacity:.55; } 50% { transform: translateY(9px); opacity:1; } }
+  .scroll-hint { animation: floaty 3s ease-in-out infinite; }
 
   /* Menü-Preis „Leader“ (dezente Linie zwischen Name und Preis) */
   .menu-row { display: flex; align-items: baseline; gap: .75rem; }
@@ -139,28 +127,31 @@
 
   <!-- ══════════════════ 1. HERO ══════════════════ -->
   <section id="hero" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-greige">
-    <!-- HIER: Hero-Loop-Video einsetzen → DJI_20260605_182056_678_video.mov (empfohlen als .mp4/.webm konvertieren).
-         poster = Standbild-Fallback (assets/hero-poster.jpg). Video ist muted/autoplay/loop/playsinline. -->
-    <video
-      class="absolute inset-0 w-full h-full object-cover"
-      autoplay muted loop playsinline
-      poster="assets/hero-poster.jpg"
-      aria-hidden="true">
-      <source src="assets/DJI_20260605_182056_678_video.mp4" type="video/mp4" />
-      <source src="assets/DJI_20260605_182056_678_video.mov" type="video/quicktime" />
-    </video>
-    <!-- Fallback-Platzhalter falls Video/Poster (noch) fehlt -->
-    <div class="asset-slot absolute inset-0 -z-0"></div>
+    <!-- Media-Wrapper (etwas höher als der Viewport, damit der Parallax keine Kanten zeigt) -->
+    <div id="hero-media" class="absolute inset-x-0 top-[-8%] h-[116%] will-change-transform">
+      <!-- HIER: Hero-Loop-Video einsetzen → DJI_20260605_182056_678_video.mov (empfohlen als .mp4/.webm konvertieren).
+           poster = Standbild-Fallback (assets/hero-poster.jpg). Video ist muted/autoplay/loop/playsinline. -->
+      <video
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay muted loop playsinline
+        poster="assets/hero-poster.jpg"
+        aria-hidden="true">
+        <source src="assets/DJI_20260605_182056_678_video.mp4" type="video/mp4" />
+        <source src="assets/DJI_20260605_182056_678_video.mov" type="video/quicktime" />
+      </video>
+      <!-- Fallback-Platzhalter falls Video/Poster (noch) fehlt -->
+      <div class="asset-slot absolute inset-0"></div>
+    </div>
 
     <!-- Abdunkelnder Verlauf für Textlesbarkeit über Video -->
     <div class="absolute inset-0 bg-gradient-to-b from-espresso/25 via-espresso/10 to-espresso/45"></div>
 
     <div class="relative text-center px-6">
-      <p class="text-cream/85 font-jp text-2xl sm:text-3xl mb-4">抹茶</p>
-      <h1 class="brandmark text-cream text-6xl sm:text-8xl md:text-9xl mb-5">NUMA</h1>
-      <p class="text-cream text-lg sm:text-xl font-light tracking-[0.2em] uppercase">Balance Your Mind</p>
+      <p class="hero-jp text-cream/85 font-jp text-2xl sm:text-3xl mb-4">抹茶</p>
+      <h1 id="hero-brand" class="brandmark text-cream text-6xl sm:text-8xl md:text-9xl mb-5" aria-label="NUMA">NUMA</h1>
+      <p class="hero-claim text-cream text-lg sm:text-xl font-light tracking-[0.2em] uppercase">Balance Your Mind</p>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="hero-cta mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#menu" class="inline-flex items-center gap-2 bg-cream text-espresso px-7 py-3.5 rounded-full font-medium hover:bg-white transition-colors duration-200">
           Zur Karte
         </a>
@@ -170,7 +161,7 @@
       </div>
 
       <!-- Social Proof: Google-Bewertung, dezent -->
-      <div class="mt-8 inline-flex items-center gap-2 text-cream/85 text-sm">
+      <div class="hero-cta mt-8 inline-flex items-center gap-2 text-cream/85 text-sm">
         <span class="text-amber-300" aria-hidden="true">★★★★☆</span>
         <span>4,4 · 138 Google-Rezensionen</span>
       </div>
@@ -230,7 +221,7 @@
       <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
 
         <!-- Ceremonial Grade -->
-        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col card-lift">
           <!-- HIER: Matcha-Pulver-Foto → assets/matcha-ceremonial.jpg -->
           <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
             <!-- <img src="assets/matcha-ceremonial.jpg" alt="Ceremonial Grade Matcha-Pulver" loading="lazy" class="w-full h-full object-cover"> -->
@@ -246,7 +237,7 @@
         </article>
 
         <!-- Super Ceremonial Grade (hervorgehoben) -->
-        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col ring-2 ring-matcha hover:-translate-y-1.5 transition-transform duration-300 relative">
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col ring-2 ring-matcha card-lift relative">
           <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-matcha text-cream text-xs font-medium tracking-wide px-4 py-1 rounded-full">Beliebt</span>
           <!-- HIER: Matcha-Pulver-Foto → assets/matcha-super-ceremonial.jpg -->
           <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
@@ -264,7 +255,7 @@
         </article>
 
         <!-- Contest Grade -->
-        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+        <article class="reveal group bg-cream rounded-2xl p-8 flex flex-col card-lift">
           <!-- HIER: Matcha-Pulver-Foto → assets/matcha-contest.jpg -->
           <div class="asset-slot aspect-square w-full rounded-xl mb-7 overflow-hidden">
             <!-- <img src="assets/matcha-contest.jpg" alt="Contest Grade Matcha-Pulver" loading="lazy" class="w-full h-full object-cover"> -->
@@ -415,36 +406,36 @@
            Slots sind bewusst unterschiedlich hoch für ein lebendiges, editoriales Raster. -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <!-- Slot 1: Iced Matcha am NUMA-Schriftzug -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal">
-          <!-- <img src="assets/iced-matcha-schriftzug.jpg" alt="Iced Matcha vor dem NUMA Schriftzug" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal">
+          <!-- <img src="assets/iced-matcha-schriftzug.jpg" alt="Iced Matcha vor dem NUMA Schriftzug" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 2: Erdbeer-Matcha vor „Your Mind Is Your Only Limit" -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal md:mt-8">
-          <!-- <img src="assets/strawberry-matcha-wall.jpg" alt="Strawberry Matcha vor Wandschriftzug Your Mind Is Your Only Limit" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-square reveal md:mt-8">
+          <!-- <img src="assets/strawberry-matcha-wall.jpg" alt="Strawberry Matcha vor Wandschriftzug Your Mind Is Your Only Limit" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 3: Interior mit Bouclé-Sesseln -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
-          <!-- <img src="assets/interior-boucle.jpg" alt="NUMA Interior mit Bouclé-Sesseln und Pflanzen" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/interior-boucle.jpg" alt="NUMA Interior mit Bouclé-Sesseln und Pflanzen" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 4: IMG_7717.mov als kurzes Loop-Video (optional) -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:mt-8">
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:mt-8">
           <!-- <video src="assets/IMG_7717.mp4" autoplay muted loop playsinline class="w-full h-full object-cover"></video> -->
         </div>
         <!-- Slot 5: A-Board „Create Your Own Matcha Ice Cream" -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
-          <!-- <img src="assets/aboard-icecream.jpg" alt="A-Board Create Your Own Matcha Ice Cream" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/aboard-icecream.jpg" alt="A-Board Create Your Own Matcha Ice Cream" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 6: Summer-Specials-Grafik -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:-mt-8">
-          <!-- <img src="assets/summer-specials.jpg" alt="NUMA Summer Specials Übersicht" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-[3/4] reveal md:-mt-8">
+          <!-- <img src="assets/summer-specials.jpg" alt="NUMA Summer Specials Übersicht" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 7: Getränke-Nahaufnahme -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
-          <!-- <img src="assets/drink-closeup.jpg" alt="Nahaufnahme eines NUMA Matcha Getränks" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/drink-closeup.jpg" alt="Nahaufnahme eines NUMA Matcha Getränks" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
         <!-- Slot 8: Café-Ambiente -->
-        <div class="asset-slot rounded-xl overflow-hidden aspect-square reveal">
-          <!-- <img src="assets/ambiente.jpg" alt="NUMA Café Ambiente" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"> -->
+        <div class="group asset-slot rounded-xl overflow-hidden aspect-square reveal">
+          <!-- <img src="assets/ambiente.jpg" alt="NUMA Café Ambiente" loading="lazy" class="zoom-media w-full h-full object-cover"> -->
         </div>
       </div>
     </div>
@@ -565,18 +556,22 @@
   </div>
 </footer>
 
+<!-- ─── Animations-Libraries (lokal gebündelt): GSAP + ScrollTrigger + Lenis ─── -->
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+
 <script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ─── Header: Hintergrund einblenden nach Scroll ───
   const header = document.getElementById('site-header');
-  const onScroll = () => {
-    if (window.scrollY > 24) {
-      header.classList.add('bg-cream/95', 'backdrop-blur', 'shadow-sm');
-    } else {
-      header.classList.remove('bg-cream/95', 'backdrop-blur', 'shadow-sm');
-    }
+  const setHeader = (y) => {
+    header.classList.toggle('bg-cream/95', y > 24);
+    header.classList.toggle('backdrop-blur', y > 24);
+    header.classList.toggle('shadow-sm', y > 24);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  setHeader(window.scrollY);
 
   // ─── Mobile Menu Toggle ───
   const toggle = document.getElementById('menu-toggle');
@@ -586,29 +581,90 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
   });
-  // Menü nach Klick auf einen Link schließen
-  document.querySelectorAll('.mobile-link').forEach(link =>
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
-    })
-  );
 
-  // ─── Scroll-Reveal (respektiert prefers-reduced-motion) ───
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReduced && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
+  // ─── REDUCED MOTION: keine Animation, keine Lib – alles sofort sichtbar ───
+  if (prefersReduced || typeof gsap === 'undefined') {
+    document.querySelectorAll('.reveal').forEach(el => el.style.opacity = 1);
+    window.addEventListener('scroll', () => setHeader(window.scrollY), { passive: true });
+    document.querySelectorAll('.mobile-link').forEach(l =>
+      l.addEventListener('click', () => { mobileMenu.classList.add('hidden'); toggle.setAttribute('aria-expanded','false'); }));
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── Lenis: butterweiches, trägheitsbasiertes Smooth-Scrolling ───
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // sanftes ease-out
+      smoothWheel: true,
+      touchMultiplier: 1.6,
+    });
+    lenis.on('scroll', () => setHeader(window.scrollY));
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Anker-Links über Lenis scrollen (mit Offset für den fixen Header)
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          lenis.scrollTo(id, { offset: -72, duration: 1.4 });
+          mobileMenu.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    // Reduced Motion / kein Support: alles sofort sichtbar
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    });
+
+    const softEase = 'power2.out'; // ≈ cubic-bezier(.16,1,.3,1)
+
+    // ─── HERO: Aufbau beim Laden (Buchstabe für Buchstabe + verzögerte Elemente) ───
+    const brand = document.getElementById('hero-brand');
+    const letters = brand.textContent.split('');
+    brand.textContent = '';
+    letters.forEach((ch) => {
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.style.display = 'inline-block';
+      brand.appendChild(span);
+    });
+
+    const heroTl = gsap.timeline({ defaults: { ease: softEase } });
+    heroTl
+      .from('.hero-jp',    { opacity: 0, y: 20, duration: 1.0 })
+      .from(brand.children,{ opacity: 0, y: 40, duration: 1.1, stagger: 0.09 }, '-=0.5')
+      .from('.hero-claim', { opacity: 0, y: 20, duration: 1.0 }, '-=0.6')
+      .from('.hero-cta',   { opacity: 0, y: 20, duration: 0.9, stagger: 0.12 }, '-=0.6')
+      .from('.scroll-hint',{ opacity: 0, duration: 0.8 }, '-=0.3');
+
+    // ─── SCROLL-REVEALS: gestaffelte Welle je Sektion (nur transform + opacity) ───
+    gsap.set('.reveal', { y: 36 });
+    ScrollTrigger.batch('.reveal', {
+      start: 'top 88%',
+      onEnter: (batch) => gsap.to(batch, {
+        opacity: 1, y: 0, duration: 1.1, ease: softEase, stagger: 0.13, overwrite: true,
+      }),
+    });
+
+    // ─── PARALLAX: nur Desktop + wenn Motion erlaubt (gsap.matchMedia räumt selbst auf) ───
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      // Hero-Hintergrund bewegt sich langsamer als der Vordergrund (dezent, ~20%)
+      gsap.to('#hero-media', {
+        yPercent: 18, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+      // Sehr dezenter Parallax auf Interior-/Grade-Bildern
+      gsap.utils.toArray('.asset-slot').forEach((el) => {
+        if (el.closest('#hero')) return;
+        gsap.fromTo(el, { yPercent: -4 }, {
+          yPercent: 4, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+    });
+
+    ScrollTrigger.refresh();
   }
 </script>
 </body>

@@ -28,11 +28,32 @@ kann dann entfernt werden).
 > Videos komprimieren, Bilder als WebP/JPEG mit `loading="lazy"` (bereits vorbereitet).
 
 ## Technik
-- HTML + Tailwind (CDN) + wenig Vanilla-JS (Scroll-Reveal, Mobile-Menü, Sticky-Header).
-- Fonts: Jost (Brand/Headlines), Inter (Fließtext), Noto Serif JP (抹茶).
-- Barrierefrei: Skip-Link, Fokus-States, `alt`-Texte, `prefers-reduced-motion` respektiert.
-- Mobile-first, responsive (375 / 768 / 1024 / 1440).
+- **HTML + lokal gebautes Tailwind** (`assets/app.css`) – kein CDN, funktioniert offline.
+- **Animationen:** GSAP + ScrollTrigger (Scroll-Reveals, Hero-Aufbau, Parallax) & Lenis
+  (butterweiches Smooth-Scrolling) – lokal gebündelt in `assets/vendor/`.
+- **Fonts self-hosted** (`assets/fonts/`): Jost (Brand/Headlines), Inter (Fließtext);
+  抹茶 nutzt die System-Serifenschrift (kein Extra-Download).
+- Barrierefrei: Skip-Link, Fokus-States, `alt`-Texte, `prefers-reduced-motion` respektiert
+  (dann keine Animation, kein Lenis, alle Inhalte sofort sichtbar).
+- Mobile-first, responsive (375 / 768 / 1024 / 1440). Parallax nur ab ≥768px (Performance).
+
+## Entwicklung / Build
+Nur nötig, wenn du **CSS-Klassen im HTML** änderst (Tailwind muss dann neu bauen):
+
+```bash
+npm install        # einmalig
+npm run build      # baut assets/app.css neu
+npm run watch      # baut bei jeder Änderung automatisch
+```
+
+`node_modules/` ist nicht eingecheckt; die fertigen `assets/app.css`, `assets/vendor/*`
+und `assets/fonts/*` liegen im Repo – die Seite läuft also ohne Build direkt aus `index.html`.
+
+### Animations-Feintuning (GSAP)
+Timing lässt sich unten im `<script>` von `index.html` justieren:
+- **Scroll-Reveals langsamer/weicher:** `duration` (aktuell `1.1`) erhöhen, `ease: 'power2.out'`.
+- **Stagger (Wellen-Versatz) reduzieren:** `stagger` (aktuell `0.13`) verkleinern.
+- **Parallax subtiler:** `yPercent` beim Hero (`18`) bzw. bei `.asset-slot` (`±4`) verringern.
 
 ### Vor dem Livegang (DSGVO)
-Google Fonts lokal hosten und Google Maps erst nach Consent laden. Tailwind für Produktion
-per Build (statt CDN) einbinden.
+Fonts & Tailwind sind bereits lokal (✓). Google Maps erst nach Consent laden.
